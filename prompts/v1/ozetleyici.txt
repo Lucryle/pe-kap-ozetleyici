@@ -1,0 +1,1 @@
+Aşağıdaki KAP bildirimini özetle. Cevabı baslik, maddeler (3 madde), rakamlar, terimler ve belirsizlik alanlarıyla JSON olarak ver.

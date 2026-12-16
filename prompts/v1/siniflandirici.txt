@@ -1,0 +1,4 @@
+Aşağıdaki KAP bildiriminin türünü ve önemini belirle.
+Türler: finansal_rapor, sermaye_artirimi, temettu, pay_geri_alim, genel_kurul, yonetici_degisikligi, sozlesme_yatirim, birlesme_devralma, pay_devri, hukuki_surec, derecelendirme, diger.
+Önem: yuksek, orta, dusuk.
+Cevabı tur, ikincil_turler, onem, duzeltme ve gerekce alanlarıyla JSON olarak ver.

@@ -1,0 +1,14 @@
+[
+  {"no": "900001", "tarih": "2026-11-05", "hisse_kodu": "ORNEK", "sirket": "Örnek Enerji A.Ş.", "konu": "Yeni İş İlişkisi", "tur_etiketi": "sozlesme_yatirim",
+   "metin": "Şirketimiz yurt dışındaki bir müşterisinden 38 milyon ABD doları tutarında güneş paneli siparişi almıştır. Teslimatların 2027 yılı içinde tamamlanması planlanmaktadır.", "baglanti": null},
+  {"no": "900002", "tarih": "2026-11-06", "hisse_kodu": "ORNEK", "sirket": "Örnek Enerji A.Ş.", "konu": "Düzeltme Bildirimi", "tur_etiketi": "sozlesme_yatirim",
+   "metin": "05.11.2026 tarihli bildirimimizde sipariş tutarı sehven 38 milyon ABD doları yazılmıştır. Doğru tutar 3,8 milyon ABD dolarıdır.", "baglanti": null},
+  {"no": "900003", "tarih": "2026-11-12", "hisse_kodu": "ORNEK", "sirket": "Örnek Enerji A.Ş.", "konu": "Finansal Rapor", "tur_etiketi": "finansal_rapor",
+   "metin": "Şirketimizin 01.01.2026-30.09.2026 dönemine ait konsolide finansal tabloları ekte kamuya açıklanmıştır. Dönem net kârı 412 milyon TL olarak gerçekleşmiştir.", "baglanti": null},
+  {"no": "900004", "tarih": "2026-12-02", "hisse_kodu": "ORNEK", "sirket": "Örnek Enerji A.Ş.", "konu": "Yönetim Kurulu Kararı", "tur_etiketi": "sermaye_artirimi",
+   "metin": "Yönetim Kurulumuz, 500.000.000 TL olan çıkarılmış sermayemizin %100 bedelsiz olarak artırılmasına ve SPK'ya başvuru yapılmasına karar vermiştir.", "baglanti": null},
+  {"no": "900101", "tarih": "2026-11-20", "hisse_kodu": "DENEM", "sirket": "Deneme Gıda A.Ş.", "konu": "Kâr Payı Dağıtımı", "tur_etiketi": "temettu",
+   "metin": "Yönetim Kurulumuz, pay başına brüt 1,20 TL kâr payının 15.05.2027 tarihinde ödenmesini genel kurulun onayına sunmaya karar vermiştir.", "baglanti": null},
+  {"no": "900102", "tarih": "2026-12-08", "hisse_kodu": "DENEM", "sirket": "Deneme Gıda A.Ş.", "konu": "Üst Düzey Yönetici Değişikliği", "tur_etiketi": "yonetici_degisikligi",
+   "metin": "Finans Direktörümüz Sn. E.F. 31.12.2026 itibarıyla görevinden ayrılacaktır. Yerine atama yapılana kadar görevi Mali İşler Müdürü yürütecektir.", "baglanti": null}
+]

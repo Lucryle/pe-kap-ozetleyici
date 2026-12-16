@@ -1,0 +1,27 @@
+[
+  {
+    "name": "bildirim_ara",
+    "description": "Bir şirketin belirli tarih aralığındaki KAP bildirimlerini listeler. Kullanıcı bir şirketten ya da hisse kodundan söz ettiğinde ve elinde o döneme ait bildirim yoksa çağır.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "hisse_kodu": {"type": "string", "description": "Örneğin THYAO"},
+        "baslangic": {"type": "string", "description": "YYYY-AA-GG"},
+        "bitis": {"type": "string", "description": "YYYY-AA-GG"},
+        "tur": {"type": "string", "description": "İsteğe bağlı: sınıflandırıcıdaki türlerden biri"}
+      },
+      "required": ["hisse_kodu", "baslangic", "bitis"]
+    }
+  },
+  {
+    "name": "bildirim_getir",
+    "description": "Listeden seçilen tek bir bildirimin tam metnini getirir. Özet ya da soru-cevap için metin gerektiğinde çağır.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "bildirim_no": {"type": "string", "description": "bildirim_ara sonucundaki numara"}
+      },
+      "required": ["bildirim_no"]
+    }
+  }
+]
