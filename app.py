@@ -84,7 +84,11 @@ with sekme1:
 
 with sekme2:
     st.write("Bir şirket hakkında soru sorun. Asistan bildirimleri kendisi arar ve okur.")
-    st.caption("Örnek veriyle deneme: \"ORNEK'in Kasım 2026'daki siparişinin tutarı ne?\"")
+    if os.getenv("KAP_KAYNAK", "ornek") == "gercek":
+        st.caption("Gerçek veriyle deneme: \"MİA Teknoloji'nin birleşmesinde pay değişim oranı ne?\" "
+                   "ya da \"Atlantis'in pay alım teklifi hangi tarihlerde?\"")
+    else:
+        st.caption("Örnek veriyle deneme: \"ORNEK'in Kasım 2026'daki siparişinin tutarı ne?\"")
     if "sohbet" not in st.session_state:
         st.session_state.sohbet = []
     for rol, icerik in st.session_state.sohbet:

@@ -22,4 +22,4 @@ Kullanılan teknikler ve ödevdeki karşılıkları:
 
 Karşılaştırma planı: her prompt için v1 (sade, tekniksiz) ve v2 (teknikli) sürüm aynı test setinde çalıştırılır, sonuçlar `python -m evals.calistir` ile `sonuclar/karsilastirma.md` dosyasına yazılır, sonra `evals/README.md`'deki tabloya aktarılır. Bu, ödevdeki "prompt optimizasyonu" (15 puan) ve "test" (15 puan) kısımlarını karşılar.
 
-Veri kaynağı: yalnızca kap.org.tr'deki kamuya açık bildirimler. Kamuya açık bir Python kütüphanesi var (kap-client, MIT lisanslı, beta). Kullanmadan önce kodunu ve KAP'ın kullanım koşullarını kontrol et. İşteki kurum içi veriler bu projeye girmemeli.
+Veri kaynağı: yalnızca kap.org.tr'deki kamuya açık bildirimler. Araçların arkasında iki kaynak var: sentetik örnekler (`KAP_KAYNAK=ornek`) ve KAP'ın herkese açık PDF adresinden indirilmiş 16 gerçek bildirim (`KAP_KAYNAK=gercek`). Canlı KAP araması bilerek yok (bkz. README, "Veri"). Hiçbir kurumun iç verisi kullanılmaz.

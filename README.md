@@ -36,12 +36,15 @@ ant auth login                   # ya da .env içine ANTHROPIC_API_KEY yaz
 
 ## Çalıştırma
 
+> Windows PowerShell'de `KAP_LLM=sahte komut` biçimi çalışmaz. Bu ayarları `.env` dosyasına yazın ya da önce `$env:KAP_LLM="sahte"` komutunu verin.
+
 ```bash
 streamlit run app.py             # arayüz
 KAP_LLM=sahte streamlit run app.py   # internetsiz, ücretsiz deneme (çıktılar anlamsızdır)
 pytest                           # birim testleri
 python -m evals.calistir --sinir 5   # prompt testleri, önce 5 vakayla
 python -m evals.kap_indir        # gerçek KAP vakalarının metinlerini indir
+KAP_KAYNAK=gercek streamlit run app.py   # şirket asistanı gerçek KAP bildirimleriyle
 python -m evals.calistir         # tam karşılaştırma (v1 + v2, 30 sentetik + 19 gerçek vaka)
 ```
 
@@ -49,13 +52,15 @@ python -m evals.calistir         # tam karşılaştırma (v1 + v2, 30 sentetik +
 
 - Varsayılan model `claude-opus-5-5`, çaba düzeyi `low`. İkisi de `.env` içinden değiştirilebilir (`KAP_MODEL`, `KAP_EFFORT`).
 - Tam test yaklaşık 100 model çağrısı yapar ve ücretlidir. Önce `--sinir 5` ile dene.
-- Modelin güvenlik denetimi bir isteği reddederse, istek sunucuda başka bir modelle otomatik tekrarlanır (server-side fallback). Bu özellik Opus 5.5, Opus 5, Sonnet 5.5 ve Fable 5 ailelerinde açıktır.
+- Modelin güvenlik denetimi bir isteği reddederse, istek sunucuda başka bir modelle otomatik tekrarlanır (server-side fallback). Bu özellik Opus 5.5, Opus 5, Sonnet 5.5, Fable 5.1 ve Fable 5.2 modellerinde açıktır (`kap_asistani/llm.py`).
 
 ## Veri
 
 - `data/ornek_bildirimler.json` ve `evals/test_seti.jsonl` içindeki bildirimler **sentetiktir**, şirket adları uydurmadır.
-- Gerçek KAP verisi için `KAP_KAYNAK=kap` ve `pip install kap-client` (beta, MIT lisanslı). Bu kütüphane bu projede henüz denenmedi. Kullanmadan önce kodunu ve KAP'ın kullanım koşullarını kontrol et.
-- `evals/gercek_vakalar.jsonl` 12 türün hepsini kapsayan 19 gerçek KAP vakası içerir. Metinleri `python -m evals.kap_indir` indirir. Ayrıntı: `evals/README.md`.
+- `evals/gercek_vakalar.jsonl` 12 türün hepsini kapsayan 19 gerçek KAP vakası içerir (16 farklı bildirim). Metinleri `python -m evals.kap_indir` KAP'ın herkese açık PDF adresinden indirir. Ayrıntı: `evals/README.md`.
+- **Bildirim metinleri repoda yok.** KAP'ın içeriğin yeniden yayımlanmasına dair açık bir kullanım koşulu bulunamadığı için metinler yalnızca yerel olarak indirilir (`evals/gercek_metinler/`, `.gitignore`'da). Repoda yalnızca bildirim numaraları, KAP bağlantıları ve kısa künyeler (`data/gercek_bildirimler.json`) var.
+- Şirket asistanı sekmesi `KAP_KAYNAK=gercek` ile bu 16 gerçek bildirim üzerinde çalışır. Şirket adıyla da aranabilir ("Kontrolmatik", "Atlantis").
+- **Canlı KAP araması neden yok?** Denenen açık kaynak `kap-client` kütüphanesi (1.2.0) Aralık 2026'da THYAO dahil hiçbir şirketi bulamadı. Ayrıca KAP'ın güvenlik duvarını tarayıcı gibi görünerek (sahte User-Agent) aşıyordu. Bu proje kendini açıkça tanıtan tek bir istemciyle (`kap_indir.py`, istekler arası 2 sn) ve yalnızca kamuya açık bildirimlerle çalışır. Hiçbir kurumun iç verisi kullanılmamıştır.
 
 ## Klasörler
 
@@ -80,4 +85,4 @@ sonuclar/              test çıktıları (betik oluşturur)
 
 ## Ekip
 
-- Ad Soyad, öğrenci no
+- Mustafa Burak Loğoğlu, 1306230027 (tek kişilik proje)

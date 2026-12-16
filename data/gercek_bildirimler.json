@@ -1,0 +1,18 @@
+[
+  {"no": "1661218", "tarih": "2026-09-09", "hisse_kodu": null, "sirket": "Kayseri Şeker Fabrikası A.Ş.", "konu": "1. Çeyrek Konsolide Finansal Tablolar", "tur_etiketi": "finansal_rapor"},
+  {"no": "1636665", "tarih": "2026-07-24", "hisse_kodu": "YEOTK", "sirket": "YEO Teknoloji Enerji ve Endüstri A.Ş.", "konu": "Bedelsiz Sermaye Artırımı SPK Onayı", "tur_etiketi": "sermaye_artirimi"},
+  {"no": "1620291", "tarih": "2026-06-24", "hisse_kodu": null, "sirket": "Ostim Endüstriyel Yatırımlar ve İşletme A.Ş.", "konu": "Esas Sözleşme", "tur_etiketi": "sermaye_artirimi"},
+  {"no": "1656365", "tarih": "2026-08-31", "hisse_kodu": null, "sirket": "Türkiye Sigorta A.Ş.", "konu": "Kâr Payı Dağıtım İşlemlerinin Tamamlanması", "tur_etiketi": "temettu"},
+  {"no": "1661719", "tarih": "2026-09-10", "hisse_kodu": "EGEGY", "sirket": "Egeyapı Avrupa Gayrimenkul Yatırım Ortaklığı A.Ş.", "konu": "Payların Geri Alınmasına İlişkin Bildirim", "tur_etiketi": "pay_geri_alim"},
+  {"no": "1666445", "tarih": "2026-09-22", "hisse_kodu": "IZFAS", "sirket": "İzmir Fırça Sanayi ve Ticaret A.Ş.", "konu": "İmtiyazlı Pay Sahipleri Özel Kurulu Tescili", "tur_etiketi": "genel_kurul"},
+  {"no": "1670545", "tarih": "2026-09-30", "hisse_kodu": null, "sirket": "Kontrolmatik Teknoloji Enerji ve Mühendislik A.Ş.", "konu": "Yönetim Kurulu Üye Değişikliği", "tur_etiketi": "yonetici_degisikligi"},
+  {"no": "1656481", "tarih": "2026-08-31", "hisse_kodu": null, "sirket": "Albayrak Hazır Beton Sanayi ve Ticaret A.Ş.", "konu": "Yeni İş İlişkisi", "tur_etiketi": "sozlesme_yatirim"},
+  {"no": "1655463", "tarih": "2026-08-27", "hisse_kodu": null, "sirket": "Skyalp Finansal Teknolojiler ve Danışmanlık A.Ş.", "konu": "Hizmet Satın Alım Sözleşmesi İmzalanması", "tur_etiketi": "sozlesme_yatirim"},
+  {"no": "1658008", "tarih": "2026-09-03", "hisse_kodu": "MIATK", "sirket": "MİA Teknoloji A.Ş.", "konu": "Birleşme İşlemlerine İlişkin Bildirim", "tur_etiketi": "birlesme_devralma"},
+  {"no": "1659698", "tarih": "2026-09-07", "hisse_kodu": null, "sirket": "Atlantis Yatırım Holding A.Ş.", "konu": "Gönüllü Pay Alım Teklifi Süreci", "tur_etiketi": "pay_devri"},
+  {"no": "1656552", "tarih": "2026-09-01", "hisse_kodu": null, "sirket": "Enda Enerji Holding A.Ş.", "konu": "Dava Sonucu Hakkında", "tur_etiketi": "hukuki_surec"},
+  {"no": "1602156", "tarih": "2026-05-07", "hisse_kodu": null, "sirket": "Dünya Kredi Derecelendirme A.Ş.", "konu": "Ülke Derecelendirme", "tur_etiketi": "derecelendirme"},
+  {"no": "1623314", "tarih": "2026-07-02", "hisse_kodu": null, "sirket": "Borsa İstanbul A.Ş.", "konu": "BIST Geri Alım Endeksi Dönemsel Değişiklikleri", "tur_etiketi": "diger"},
+  {"no": "1661177", "tarih": "2026-09-09", "hisse_kodu": null, "sirket": "Borsa İstanbul A.Ş.", "konu": "İşlem İptali (KTLEV)", "tur_etiketi": "diger"},
+  {"no": "1656303", "tarih": "2026-08-31", "hisse_kodu": null, "sirket": "Birleşim Mühendislik Isıtma Soğutma Havalandırma San. ve Tic. A.Ş.", "konu": "Nihai Sözleşme İmzalanması", "tur_etiketi": "sozlesme_yatirim"}
+]

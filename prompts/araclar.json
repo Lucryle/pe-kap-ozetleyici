@@ -5,7 +5,7 @@
     "input_schema": {
       "type": "object",
       "properties": {
-        "hisse_kodu": {"type": "string", "description": "Örneğin THYAO"},
+        "hisse_kodu": {"type": "string", "description": "Hisse kodu (örneğin THYAO) ya da şirket adının ayırt edici bir parçası (örneğin Kontrolmatik)"},
         "baslangic": {"type": "string", "description": "YYYY-AA-GG"},
         "bitis": {"type": "string", "description": "YYYY-AA-GG"},
         "tur": {"type": "string", "description": "İsteğe bağlı: sınıflandırıcıdaki türlerden biri"}

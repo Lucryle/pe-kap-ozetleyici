@@ -15,8 +15,9 @@ from types import SimpleNamespace
 from typing import Callable
 
 VARSAYILAN_MODEL = "claude-opus-5-5"
-# Sunucu tarafı yedek model (fallback) yalnızca bu model ailelerinde var.
-_YEDEKLI_AILELER = ("claude-opus-5", "claude-sonnet-5-5", "claude-fable-5")
+# Sunucu tarafı yedek model (server-side fallback) yalnızca bu modellerde var.
+_YEDEKLI_MODELLER = {"claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5",
+                     "claude-fable-5-1", "claude-fable-5-2"}
 
 
 class ModelHatasi(RuntimeError):
@@ -50,7 +51,7 @@ class ClaudeLLM:
         if araclar:
             istek["tools"] = araclar
         try:
-            if self.model.startswith(_YEDEKLI_AILELER):
+            if self.model in _YEDEKLI_MODELLER:
                 # Güvenlik sınıflandırıcısı reddederse istek sunucuda başka modelle tekrarlanır.
                 yanit = self.client.beta.messages.create(
                     betas=["server-side-fallback-2026-07-01"], fallbacks="default", **istek)
@@ -64,6 +65,12 @@ class ClaudeLLM:
             raise ModelHatasi(f"API hatası ({e.status_code}): {e.message}") from e
         except self._anthropic.APIConnectionError as e:
             raise ModelHatasi("API'ye bağlanılamadı. İnternet bağlantısını kontrol edin.") from e
+        except TypeError as e:
+            # SDK, hiç kimlik bilgisi bulamazsa istek atmadan TypeError fırlatır.
+            if "authentication" in str(e):
+                raise ModelHatasi("API kimlik bilgisi bulunamadı. `ant auth login` çalıştırın ya da "
+                                  ".env içine ANTHROPIC_API_KEY yazın.") from e
+            raise
 
         if yanit.stop_reason == "refusal":
             raise ModelHatasi("Model bu isteği güvenlik nedeniyle reddetti.")

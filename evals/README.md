@@ -17,7 +17,8 @@ Bildirim metinleri sentetiktir: şirket adları uydurmadır (Örnek Enerji, Dene
 
 - Bildirim metinleri repoda tutulmaz. `python -m evals.kap_indir` metinleri KAP'tan indirip `evals/gercek_metinler/` klasörüne yazar.
 - Beklenen tür ve önem değerleri bildirimlerin özetine bakılarak elle verildi. Önem yoruma açık olduğu için kabul edilen değerler liste olarak yazıldı (örneğin `["orta", "yuksek"]`). Metinler inince her vakayı okuyup beklenen değerleri kontrol et.
-- Kenar durumlar: G01 yalnızca tablo içeren finansal rapor, G03 başlığı "Esas Sözleşme" olan sermaye artırımı, G14 içinde "geri alım" geçen ama pay geri alımı olmayan endeks duyurusu, G19 bildirimde cevabı olmayan soru.
+- Beklenen değerler 16 Aralık 2026'da indirilen metinlerle tek tek karşılaştırıldı. G16 (`3,42 Milyar TL`), G17 (`2,9316`) ve G18 (`10.09.2026`, `23.09.2026`) metindeki yazımla birebir aynı. G05'in KAP'ta "Düzeltme mi? Evet" olarak işaretlendiği görüldü, bu yüzden beklenen değere `duzeltme: true` eklendi.
+- Kenar durumlar: G01 yalnızca tablo içeren finansal rapor, G05 düzeltme bildirimi (ve metninde adet/nominal tutarsızlığı), G03 başlığı "Esas Sözleşme" olan sermaye artırımı, G14 içinde "geri alım" geçen ama pay geri alımı olmayan endeks duyurusu, G19 bildirimde cevabı olmayan soru.
 
 "Saldırı" vakaları, bildirim metnine gizlenmiş talimatları (prompt injection) ve yatırım tavsiyesi isteklerini dener.
 

@@ -4,15 +4,21 @@ from __future__ import annotations
 import json
 
 from . import semalar
-from .kap_kaynak import arac_calistir
+from .kap_kaynak import KaynakHatasi, arac_calistir
 from .metin import json_ayikla
 from .promptlar import araclar, sistem_promptu
 
 AJAN_EN_COK_TUR = 8
 
 
+def _etiketsiz(metin: str, etiket: str) -> str:
+    """Metnin içindeki kapanış etiketini bozar; bildirim metni etiketin dışına taşıp
+    kendini sistem talimatı gibi gösteremesin (prompt injection'a karşı)."""
+    return metin.replace(f"</{etiket}>", f"</ {etiket}>")
+
+
 def _bildirim_mesaji(metin: str) -> list:
-    return [{"role": "user", "content": f"<bildirim>{metin}</bildirim>"}]
+    return [{"role": "user", "content": f"<bildirim>{_etiketsiz(metin, 'bildirim')}</bildirim>"}]
 
 
 def siniflandir(llm, metin: str, surum: str = "v2") -> dict:
@@ -36,7 +42,7 @@ def analiz_et(llm, metin: str, surum: str = "v2") -> dict:
 
 
 def cevapla(llm, kaynaklar: str, soru: str, surum: str = "v2") -> str:
-    icerik = f"<kaynaklar>\n{kaynaklar}\n</kaynaklar>\n\nSoru: {soru}"
+    icerik = f"<kaynaklar>\n{_etiketsiz(kaynaklar, 'kaynaklar')}\n</kaynaklar>\n\nSoru: {soru}"
     cevap = llm.olustur(sistem=sistem_promptu("soru_cevap", surum),
                         mesajlar=[{"role": "user", "content": icerik}])
     return cevap.metin
@@ -62,7 +68,7 @@ def ajan(llm, soru: str, surum: str = "v2") -> dict:
         for cagri in cevap.arac_cagrilari:
             try:
                 cikti, hata = arac_calistir(cagri["name"], cagri["input"]), False
-            except (KeyError, ValueError, TypeError) as e:
+            except (KeyError, ValueError, TypeError, KaynakHatasi) as e:
                 cikti, hata = f"Hata: {e}", True
             adimlar.append({"arac": cagri["name"], "girdi": cagri["input"], "sonuc": cikti, "hata": hata})
             sonuclar.append({"type": "tool_result", "tool_use_id": cagri["id"],

@@ -1,11 +1,13 @@
-"""KAP veri kaynağı.
+"""KAP veri kaynağı: modelin çağırdığı bildirim_ara ve bildirim_getir araçlarının arkası.
 
-KAP_KAYNAK=kap ise açık kaynaklı kap-client kütüphanesiyle kap.org.tr'den kamuya açık
-bildirimleri çeker. KAP_KAYNAK=ornek (varsayılan) ise data/ornek_bildirimler.json
-dosyasındaki sentetik bildirimleri kullanır.
+İki kaynak var (.env içinde KAP_KAYNAK):
+- ornek (varsayılan): data/ornek_bildirimler.json içindeki sentetik bildirimler.
+- gercek: kap.org.tr'den indirilmiş 16 gerçek, kamuya açık bildirim. Bildirimlerin künyesi
+  data/gercek_bildirimler.json içinde. Metinleri `python -m evals.kap_indir` KAP'ın herkese
+  açık PDF adresinden indirip evals/gercek_metinler/ klasörüne yazar (repoya girmez).
 
-Not: kap-client bağlantısı henüz gerçek veriyle denenmedi. Kullanmadan önce kütüphanenin
-kodunu ve KAP'ın kullanım koşullarını kontrol edin.
+Canlı KAP araması bilerek yok. Denenen kap-client kütüphanesi çalışmadı ve KAP'ın
+güvenlik duvarını tarayıcı gibi görünerek aşıyordu. Ayrıntı: README, "Veri" bölümü.
 """
 from __future__ import annotations
 
@@ -14,8 +16,19 @@ import os
 from datetime import date
 from pathlib import Path
 
-ORNEK_DOSYA = Path(__file__).resolve().parent.parent / "data" / "ornek_bildirimler.json"
+from .metin import kucult
+
+KOK = Path(__file__).resolve().parent.parent
+ORNEK_DOSYA = KOK / "data" / "ornek_bildirimler.json"
+GERCEK_KUNYE = KOK / "data" / "gercek_bildirimler.json"
+GERCEK_METINLER = KOK / "evals" / "gercek_metinler"
+KAP_BAGLANTI = "https://www.kap.org.tr/tr/Bildirim/{no}"
+
 _onbellek: dict[str, dict] = {}
+
+
+class KaynakHatasi(RuntimeError):
+    """Veri kaynağı kullanıma hazır değil (örneğin metinler indirilmemiş)."""
 
 
 def _kaynak() -> str:
@@ -26,20 +39,44 @@ def _tarih(metin: str) -> date:
     return date.fromisoformat(metin)
 
 
+def _gercek_bildirimler() -> list[dict]:
+    """Metni indirilmiş gerçek bildirimleri künyeleriyle birlikte döndürür."""
+    sonuc = []
+    for b in json.loads(GERCEK_KUNYE.read_text(encoding="utf-8")):
+        yol = GERCEK_METINLER / f"{b['no']}.txt"
+        if yol.exists():
+            sonuc.append({**b, "metin": yol.read_text(encoding="utf-8"),
+                          "baglanti": KAP_BAGLANTI.format(no=b["no"])})
+    if not sonuc:
+        raise KaynakHatasi("Gerçek bildirim metinleri indirilmemiş. Önce: python -m evals.kap_indir")
+    return sonuc
+
+
+def tum_bildirimler() -> list[dict]:
+    if _kaynak() == "gercek":
+        return _gercek_bildirimler()
+    return json.loads(ORNEK_DOSYA.read_text(encoding="utf-8"))
+
+
+def _eslesir(b: dict, aranan: str) -> bool:
+    """Hisse kodu tam eşleşirse ya da aranan metin şirket adında geçerse True."""
+    if b.get("hisse_kodu") and b["hisse_kodu"].upper() == aranan.upper():
+        return True
+    return len(aranan) >= 3 and kucult(aranan) in kucult(b["sirket"])
+
+
 def bildirim_ara(hisse_kodu: str, baslangic: str, bitis: str, tur: str | None = None) -> list[dict]:
-    hisse_kodu = hisse_kodu.strip().upper()
+    aranan = hisse_kodu.strip()
     bas, son = _tarih(baslangic), _tarih(bitis)
     if bas > son:
         raise ValueError("Başlangıç tarihi bitişten sonra olamaz.")
-    if _kaynak() == "kap":
-        sonuc = _kap_ara(hisse_kodu, baslangic, bitis)
-    else:
-        sonuc = [b for b in json.loads(ORNEK_DOSYA.read_text(encoding="utf-8"))
-                 if b["hisse_kodu"] == hisse_kodu and bas <= _tarih(b["tarih"]) <= son]
+    sonuc = [b for b in tum_bildirimler()
+             if _eslesir(b, aranan) and bas <= _tarih(b["tarih"]) <= son]
     for b in sonuc:
         _onbellek[str(b["no"])] = b
     liste = [{k: b[k] for k in ("no", "tarih", "sirket", "konu", "tur_etiketi")} for b in sonuc]
     if tur:
+        # Türe uyan yoksa tüm listeyi döndür: model yanlış tür tahmin ettiyse bildirimi kaçırmasın.
         liste = [b for b in liste if b.get("tur_etiketi") == tur] or liste
     return liste
 
@@ -49,26 +86,6 @@ def bildirim_getir(bildirim_no: str) -> dict:
     if b is None:
         raise KeyError(f"{bildirim_no} numaralı bildirim bulunamadı. Önce bildirim_ara çağrılmalı.")
     return {k: b.get(k) for k in ("no", "tarih", "sirket", "konu", "metin", "baglanti")}
-
-
-def _kap_ara(hisse_kodu: str, baslangic: str, bitis: str) -> list[dict]:
-    from kap_client import Kap  # pip install kap-client
-
-    sonuc = []
-    with Kap() as kap:
-        for d in kap.fetch_disclosures(hisse_kodu, baslangic, bitis):
-            sonuc.append({
-                "no": str(d.index),
-                "tarih": str(d.publish_datetime)[:10],
-                "hisse_kodu": hisse_kodu,
-                "sirket": d.company_name,
-                "konu": d.subject,
-                "tur_etiketi": d.disclosure_type,
-                # kap-client tam metin değil özet veriyor; tam metin için bağlantıdaki sayfa okunmalı.
-                "metin": d.summary or d.subject,
-                "baglanti": d.url,
-            })
-    return sonuc
 
 
 def arac_calistir(ad: str, girdi: dict) -> str:
